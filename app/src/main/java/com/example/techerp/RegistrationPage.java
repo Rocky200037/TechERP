@@ -1,4 +1,4 @@
-package com.example.schoolfees;
+package com.example.techerp;
 
 import android.content.Intent;
 import androidx.annotation.NonNull;
@@ -20,11 +20,11 @@ import com.google.firebase.database.FirebaseDatabase;
 
 public class RegistrationPage extends AppCompatActivity {
 
-    private EditText userName, userPassword, userEmail, userMatric, userNumber;
+    private EditText employeeName, userPassword, department, employeeID, workEmail;
     private Button regButton;
     private TextView userLogin;
     private FirebaseAuth firebaseAuth;
-    String email, name, password, matric, number;
+    String email, name, password, empDepartment, empid;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,7 +39,7 @@ public class RegistrationPage extends AppCompatActivity {
             public void onClick(View view) {
                 if(validate()) {
                     //Upload data to the database
-                    String user_email = userEmail.getText().toString().trim();
+                    String user_email = workEmail.getText().toString().trim();
                     String user_password = userPassword.getText().toString().trim();
 
                     firebaseAuth.createUserWithEmailAndPassword(user_email, user_password).addOnCompleteListener(new OnCompleteListener<AuthResult>() {
@@ -70,11 +70,11 @@ public class RegistrationPage extends AppCompatActivity {
     }
 
     private void setupUIViews() {
-        userName = findViewById(R.id.etUserName);
+        employeeName = findViewById(R.id.etEmployeeName);
+        employeeID = findViewById(R.id.etEmployeeID);
+        department = findViewById(R.id.etDepartment);
+        workEmail = findViewById(R.id.etWorkEmail);
         userPassword = findViewById(R.id.etUserPassword);
-        userEmail = findViewById(R.id.etUserEmail);
-        userMatric = findViewById(R.id.etMatric);
-        userNumber = findViewById(R.id.etUserNumber);
         regButton = findViewById(R.id.btnRegister);
         userLogin = findViewById(R.id.tvUserLogin);
     }
@@ -83,13 +83,13 @@ public class RegistrationPage extends AppCompatActivity {
     {
         Boolean result = false;
 
-        name = userName.getText().toString();
+        name = employeeName.getText().toString();
+        empid = employeeID.getText().toString();
+        email = workEmail.getText().toString();
+        empDepartment = department.getText().toString();
         password = userPassword.getText().toString();
-        email = userEmail.getText().toString();
-        matric = userMatric.getText().toString();
-        number = userNumber.getText().toString();
 
-        if(name.isEmpty() || email.isEmpty() || password.isEmpty() || matric.isEmpty() || number.isEmpty())
+        if(name.isEmpty() || empid.isEmpty() || email.isEmpty() || empDepartment.isEmpty() || password.isEmpty())
         {
             Toast.makeText(this, "Please enter all the details", Toast.LENGTH_SHORT).show();
         }
@@ -131,9 +131,9 @@ public class RegistrationPage extends AppCompatActivity {
     private void sendUserData()
     {
         FirebaseDatabase firebaseDatabase = FirebaseDatabase.getInstance();
-        DatabaseReference myRef = firebaseDatabase.getReference(firebaseAuth.getUid());
+        DatabaseReference myRef = firebaseDatabase.getReference("Employees").child(firebaseAuth.getUid());
 
-        UserProfile userProfile = new UserProfile(matric, email, name, number);
+        UserProfile userProfile = new UserProfile(name, empid, email, empDepartment);
         myRef.setValue(userProfile);
     }
 }

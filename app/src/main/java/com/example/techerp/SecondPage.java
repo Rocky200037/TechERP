@@ -1,4 +1,4 @@
-package com.example.schoolfees;
+package com.example.techerp;
 
 import android.content.Intent;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,8 +22,10 @@ public class SecondPage extends AppCompatActivity {
         firebaseAuth = FirebaseAuth.getInstance();
 
         Button logout = findViewById(R.id.btnLogout);
-        Button payFees = findViewById(R.id.btnPay);
-        Button checkBalance = findViewById(R.id.btnCheckBalance);
+        Button employees = findViewById(R.id.btnEmployees);
+        Button projects = findViewById(R.id.btnProjects);
+        Button tasks = findViewById(R.id.btnTasks);
+        Button expenses = findViewById(R.id.btnExpenses);
 
         logout.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -32,14 +34,28 @@ public class SecondPage extends AppCompatActivity {
             }
         });
 
-        payFees.setOnClickListener(new View.OnClickListener() {
+        employees.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                startActivity(new Intent(SecondPage.this, PayActivity.class));
+                Toast.makeText(SecondPage.this, "This content is currently unavailable", Toast.LENGTH_SHORT).show();
             }
         });
 
-        checkBalance.setOnClickListener(new View.OnClickListener() {
+        projects.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                startActivity(new Intent(SecondPage.this, ProjectsActivity.class));
+            }
+        });
+
+        tasks.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(SecondPage.this, "This content is currently unavailable", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        expenses.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Toast.makeText(SecondPage.this, "This content is currently unavailable", Toast.LENGTH_SHORT).show();

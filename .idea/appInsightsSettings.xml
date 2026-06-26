@@ -9,10 +9,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.example.schoolfees" />
-                  <option name="mobileSdkAppId" value="1:691093083206:android:de48826ca7f53d692da647" />
-                  <option name="projectId" value="schoolfees-fa7a9" />
-                  <option name="projectNumber" value="691093083206" />
+                  <option name="appId" value="com.example.techerp" />
+                  <option name="mobileSdkAppId" value="1:397454435779:android:425b26ff63934be19f4976" />
+                  <option name="projectId" value="techerp-d04a4" />
+                  <option name="projectNumber" value="397454435779" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

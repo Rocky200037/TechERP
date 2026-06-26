@@ -1,4 +1,4 @@
-package com.example.schoolfees;
+package com.example.techerp;
 
 import android.content.Context;
 
@@ -22,6 +22,6 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getInstrumentation().getTargetContext();
 
-        assertEquals("com.example.schoolfees", appContext.getPackageName());
+        assertEquals("com.example.techerp", appContext.getPackageName());
     }
 }

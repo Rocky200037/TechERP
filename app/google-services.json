@@ -1,21 +1,22 @@
 {
   "project_info": {
     "project_number": "397454435779",
+    "firebase_url": "https://techerp-d04a4-default-rtdb.firebaseio.com",
     "project_id": "techerp-d04a4",
     "storage_bucket": "techerp-d04a4.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:397454435779:android:91272fa93aa2b6c99f4976",
+        "mobilesdk_app_id": "1:397454435779:android:425b26ff63934be19f4976",
         "android_client_info": {
-          "package_name": "com.example.schoolfees"
+          "package_name": "com.example.techerp"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDlUrqg52nGWsohgSxXK1u7a065Rz8CjDA"
+          "current_key": "AIzaSyDvu8u9397LNOLnQgZvWan6qyY26OBH7-E"
         }
       ],
       "services": {

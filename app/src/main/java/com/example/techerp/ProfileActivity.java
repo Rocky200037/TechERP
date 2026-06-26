@@ -1,9 +1,10 @@
-package com.example.schoolfees;
+package com.example.techerp;
 
 import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -19,35 +20,42 @@ import com.google.firebase.database.ValueEventListener;
 
 public class ProfileActivity extends AppCompatActivity {
 
-    private TextView profileName, profileMatric, profileEmail, accountNumber;
+    private FirebaseAuth firebaseAuth;
+
+    private TextView profileName, profileEID, profileEmail, empDepartment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile);
 
+        firebaseAuth = FirebaseAuth.getInstance();
+
         profileName = findViewById(R.id.tvProfileName);
-        profileMatric = findViewById(R.id.tvProfileMatric);
+        profileEID = findViewById(R.id.tvEmployeeID);
         profileEmail = findViewById(R.id.tvProfileEmail);
-        accountNumber = findViewById(R.id.tvAccountNumber);
+        empDepartment = findViewById(R.id.tvEmpDepartment);
         Button profileUpdate = findViewById(R.id.btnProfileUpdate);
         Button changePassword = findViewById(R.id.btnChangePassword);
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
-        FirebaseAuth firebaseAuth = FirebaseAuth.getInstance();
         FirebaseDatabase firebaseDatabase = FirebaseDatabase.getInstance();
 
-        DatabaseReference databaseReference = firebaseDatabase.getReference(firebaseAuth.getUid());
+        //DatabaseReference databaseReference = firebaseDatabase.getReference(firebaseAuth.getUid());
+
+        DatabaseReference databaseReference = firebaseDatabase.getReference("Employees").child(firebaseAuth.getUid());
 
         databaseReference.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot dataSnapshot) {
                 UserProfile userProfile = dataSnapshot.getValue(UserProfile.class);
-                profileName.setText("Name: " + userProfile.getUserName());
-                profileMatric.setText("Matric Number: " + userProfile.getUserMatric());
-                profileEmail.setText("Email: " + userProfile.getUserEmail());
-                accountNumber.setText("Account Number: " + userProfile.getUserNumber());
+                profileName.setText("Employee Name: " + userProfile.getEmployeeName());
+                profileEID.setText("Employee ID: " + userProfile.getEmployeeID());
+                profileEmail.setText("Work Email: " + userProfile.getWorkEmail());
+                empDepartment.setText("Department: " + userProfile.getDepartment());
             }
 
             @Override
@@ -69,13 +77,36 @@ public class ProfileActivity extends AppCompatActivity {
         });
     }
 
+    private void Logout()
+    {
+        firebaseAuth.signOut();
+        finish();
+        startActivity(new Intent(ProfileActivity.this, MainActivity.class));
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu, menu);
+        return true;
+    }
+
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        int id = item.getItemId();
+
         if (item.getItemId() == android.R.id.home) {
             getOnBackPressedDispatcher().onBackPressed();
             return true;
         }
 
-        return super.onOptionsItemSelected(item);
+        if (id == R.id.logoutMenu) {
+            Logout();
+        } else if (id == R.id.profileMenu) {
+            startActivity(new Intent(ProfileActivity.this, ProfileActivity.class));
+        } else if (id == R.id.refreshMenu) {
+            startActivity(new Intent(ProfileActivity.this, ProfileActivity.class));
+        }
+
+        return true;
     }
 }

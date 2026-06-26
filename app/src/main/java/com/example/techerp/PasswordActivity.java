@@ -1,9 +1,10 @@
-package com.example.schoolfees;
+package com.example.techerp;
 
 import android.content.Intent;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -27,6 +28,10 @@ public class PasswordActivity extends AppCompatActivity {
         Button resetPassword = findViewById(R.id.btnPasswordReset);
 
         firebaseAuth = FirebaseAuth.getInstance();
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
 
         resetPassword.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -58,5 +63,15 @@ public class PasswordActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == android.R.id.home) {
+            getOnBackPressedDispatcher().onBackPressed();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
     }
 }

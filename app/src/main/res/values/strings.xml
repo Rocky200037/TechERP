@@ -1,9 +1,13 @@
 <resources>
     <string name="app_name">TechERP</string>
-    <string name="what_would_you_like_to_do">What would you like to do?:</string>
+    <string name="what_would_you_like_to_do">What would you like to view?</string>
     <string name="logout">Logout</string>
     <string name="a">A.</string>
-    <string name="pay_fees">PAY FEES</string>
-    <string name="check_balance">CHECK BALANCE</string>
+    <string name="employees">EMPLOYEES</string>
+    <string name="projects">PROJECTS</string>
     <string name="b">B.</string>
+    <string name="c">C.</string>
+    <string name="tasks">TASKS</string>
+    <string name="expenses">EXPENSES</string>
+    <string name="d">D.</string>
 </resources>

@@ -1,4 +1,4 @@
-package com.example.schoolfees;
+package com.example.techerp;
 
 import org.junit.Test;
 

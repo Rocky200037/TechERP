@@ -37,7 +37,7 @@ public class SecondPage extends AppCompatActivity {
         employees.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Toast.makeText(SecondPage.this, "This content is currently unavailable", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(SecondPage.this, EmployeesActivity.class));
             }
         });
 
@@ -85,7 +85,8 @@ public class SecondPage extends AppCompatActivity {
         } else if (id == R.id.profileMenu) {
             startActivity(new Intent(SecondPage.this, ProfileActivity.class));
         } else if (id == R.id.refreshMenu) {
-            startActivity(new Intent(SecondPage.this, SecondPage.class));
+            finish();
+            startActivity(getIntent());
         }
 
         return true;

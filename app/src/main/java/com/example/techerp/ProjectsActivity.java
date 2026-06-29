@@ -87,7 +87,7 @@ public class ProjectsActivity extends AppCompatActivity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError databaseError) {
-                Toast.makeText(ProjectsActivity.this, databaseError.getCode(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(ProjectsActivity.this, databaseError.getMessage(), Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -117,7 +117,7 @@ public class ProjectsActivity extends AppCompatActivity {
         int id = item.getItemId();
 
         if (item.getItemId() == android.R.id.home) {
-            getOnBackPressedDispatcher().onBackPressed();
+            finish();
             return true;
         }
 
@@ -126,7 +126,8 @@ public class ProjectsActivity extends AppCompatActivity {
         } else if (id == R.id.profileMenu) {
             startActivity(new Intent(ProjectsActivity.this, ProfileActivity.class));
         } else if (id == R.id.refreshMenu) {
-            startActivity(new Intent(ProjectsActivity.this, ProjectsActivity.class));
+            finish();
+            startActivity(getIntent());
         }
 
         return true;

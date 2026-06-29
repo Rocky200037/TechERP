@@ -104,7 +104,8 @@ public class ProfileActivity extends AppCompatActivity {
         } else if (id == R.id.profileMenu) {
             startActivity(new Intent(ProfileActivity.this, ProfileActivity.class));
         } else if (id == R.id.refreshMenu) {
-            startActivity(new Intent(ProfileActivity.this, ProfileActivity.class));
+            finish();
+            startActivity(getIntent());
         }
 
         return true;

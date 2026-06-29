@@ -168,7 +168,8 @@ public class CreateProjectActivity extends AppCompatActivity {
         } else if (id == R.id.profileMenu) {
             startActivity(new Intent(CreateProjectActivity.this, ProfileActivity.class));
         } else if (id == R.id.refreshMenu) {
-            startActivity(new Intent(CreateProjectActivity.this, CreateProjectActivity.class));
+            finish();
+            startActivity(getIntent());
         }
 
         return true;
